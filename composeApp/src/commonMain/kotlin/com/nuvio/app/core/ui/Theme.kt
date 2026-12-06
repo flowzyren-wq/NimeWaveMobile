@@ -25,8 +25,8 @@ import nuvio.composeapp.generated.resources.jetbrains_sans_regular
 import nuvio.composeapp.generated.resources.jetbrains_sans_semibold
 import org.jetbrains.compose.resources.Font
 
-val LocalAppTheme = staticCompositionLocalOf { AppTheme.WHITE }
-val LocalThemePalette = staticCompositionLocalOf { ThemeColors.White }
+val LocalAppTheme = staticCompositionLocalOf { AppTheme.NIMEWAVE }
+val LocalThemePalette = staticCompositionLocalOf { ThemeColors.NimeWave }
 
 val MaterialTheme.themePalette: ThemeColorPalette
     @Composable
@@ -39,23 +39,25 @@ val MaterialTheme.appTheme: AppTheme
     get() = LocalAppTheme.current
 
 private fun contentColorFor(background: Color): Color =
-    if (background.luminance() > 0.5f) Color(0xFF111111) else Color(0xFFF5F7F8)
+    if (background.luminance() > 0.5f) Color(0xFF0B0D12) else Color(0xFFF4F6FA)
 
 private fun buildColorScheme(palette: ThemeColorPalette, amoled: Boolean = false) = darkColorScheme(
     primary = palette.secondary,
     onPrimary = palette.onSecondary,
     primaryContainer = palette.focusBackground,
     onPrimaryContainer = contentColorFor(palette.focusBackground),
-    secondary = palette.secondaryVariant,
+    secondary = palette.brandSecondary,
     onSecondary = palette.onSecondaryVariant,
     background = if (amoled) Color.Black else palette.background,
-    onBackground = Color(0xFFF5F7F8),
+    onBackground = Color(0xFFF4F6FA),
     surface = palette.backgroundElevated,
-    onSurface = Color(0xFFF5F7F8),
+    onSurface = Color(0xFFF4F6FA),
     surfaceVariant = palette.backgroundCard,
-    onSurfaceVariant = Color(0xFF969CA3),
-    outline = Color(0xFF252A2A),
-    error = Color(0xFFE36A8A),
+    surfaceContainerHigh = palette.backgroundCard,
+    onSurfaceVariant = Color(0xFF7A8499),
+    outline = Color.White.copy(alpha = 0.08f),
+    outlineVariant = Color.White.copy(alpha = 0.16f),
+    error = Color(0xFFEF4444),
     onError = Color(0xFFFCE5EC),
 )
 
@@ -195,7 +197,7 @@ private val NuvioRippleConfiguration = RippleConfiguration(
 @Composable
 fun NuvioTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    appTheme: AppTheme = AppTheme.WHITE,
+    appTheme: AppTheme = AppTheme.NIMEWAVE,
     amoled: Boolean = false,
     customThemeColors: CustomThemeColors = CustomThemeColors.Default,
     content: @Composable () -> Unit,

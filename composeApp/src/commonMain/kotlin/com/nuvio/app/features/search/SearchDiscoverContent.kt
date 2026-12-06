@@ -253,9 +253,10 @@ private fun DiscoverEmptyStateCard(
 @Composable
 private fun String.displayTypeLabel(): String =
     when (lowercase()) {
-        "movie" -> stringResource(Res.string.media_movies)
+        "movie", "film" -> stringResource(Res.string.media_movies)
         "series" -> stringResource(Res.string.media_series)
         "anime" -> stringResource(Res.string.media_anime)
+        "tokusatsu" -> stringResource(Res.string.media_tokusatsu)
         "channel" -> stringResource(Res.string.media_channels)
         "tv" -> stringResource(Res.string.media_tv)
         else -> replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }

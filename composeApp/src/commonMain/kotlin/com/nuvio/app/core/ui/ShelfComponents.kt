@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -209,7 +210,7 @@ fun NuvioPosterCard(
                                 colorStops = arrayOf(
                                     0.0f to Color.Transparent,
                                     0.58f to Color.Transparent,
-                                    1.0f to Color.Black.copy(alpha = 0.75f)
+                                    1.0f to tokens.colors.scrimBottomColor.copy(alpha = 0.88f),
                                 )
                             )
                             onDrawBehind { drawRect(gradient) }
@@ -248,9 +249,9 @@ fun NuvioPosterCard(
         if (shouldShowTitleBelow) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = tokens.colors.textPrimary,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (!detailLine.isNullOrBlank()) {

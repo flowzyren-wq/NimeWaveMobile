@@ -28,7 +28,7 @@ fun MainViewController(
     onGoBack: () -> Unit,
     onReplace: (AppRoute) -> Unit,
     onActivate: (String) -> Unit,
-    onTabTitles: (String, String, String, String, String, String) -> Unit,
+    onTabTitles: (String, String, String, String, String, String, String) -> Unit,
     appGateController: AppGateController,
     verticalBar: VerticalBar,
 ): UIViewController {

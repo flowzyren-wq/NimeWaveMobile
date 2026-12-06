@@ -126,7 +126,7 @@ fun NuvioSurfaceCard(
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = tokens.colors.surface,
-        shape = tokens.shapes.card,
+        shape = tokens.shapes.compactCard,
         tonalElevation = tonalElevation.dp,
         shadowElevation = tokens.elevation.flat,
     ) {
@@ -369,11 +369,11 @@ fun NuvioInputField(
         textStyle = textStyle.copy(color = tokens.colors.textPrimary),
         trailingIcon = trailingContent,
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = tokens.colors.borderFocus,
-            unfocusedBorderColor = tokens.colors.borderDefault,
-            focusedContainerColor = tokens.colors.surfaceCard,
-            unfocusedContainerColor = tokens.colors.surfaceCard,
-            cursorColor = tokens.colors.accent,
+            focusedBorderColor = tokens.colors.focusRing,
+            unfocusedBorderColor = tokens.colors.borderStrong,
+            focusedContainerColor = tokens.colors.surface,
+            unfocusedContainerColor = tokens.colors.surface,
+            cursorColor = tokens.colors.brandPrimary,
         ),
     )
 }

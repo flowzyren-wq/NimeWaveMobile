@@ -43,7 +43,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -63,6 +65,7 @@ import com.nuvio.app.core.ui.LocalVerticalBarPadding
 import com.nuvio.app.core.ui.ScreenActivityEffect
 import com.nuvio.app.core.ui.heroStretchZoom
 import com.nuvio.app.core.ui.centeredVerticalBarPadding
+import com.nuvio.app.core.ui.nuvio
 import com.nuvio.app.core.ui.withVerticalBar
 import com.nuvio.app.features.home.MetaPreview
 import com.nuvio.app.features.home.stableKey
@@ -252,16 +255,19 @@ fun HomeHeroSection(
                     }
                 }
 
+                val tokens = MaterialTheme.nuvio
+                val heroBg = tokens.colors.scrimBottomColor
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                colors = listOf(
-                                    MaterialTheme.colorScheme.background.copy(alpha = 0.02f),
-                                    MaterialTheme.colorScheme.background.copy(alpha = 0.12f),
-                                    MaterialTheme.colorScheme.background.copy(alpha = 0.34f),
-                                    MaterialTheme.colorScheme.background.copy(alpha = 0.78f),
+                                colorStops = arrayOf(
+                                    0f to tokens.colors.scrimTop,
+                                    0.22f to Color.Transparent,
+                                    0.55f to heroBg.copy(alpha = 0.24f),
+                                    0.78f to heroBg.copy(alpha = 0.88f),
+                                    1f to heroBg,
                                 ),
                             ),
                         ),
@@ -274,9 +280,10 @@ fun HomeHeroSection(
                         .align(Alignment.BottomCenter)
                         .background(
                             Brush.verticalGradient(
-                                colors = listOf(
-                                    MaterialTheme.colorScheme.background.copy(alpha = 0f),
-                                    MaterialTheme.colorScheme.background,
+                                colorStops = arrayOf(
+                                    0f to Color.Transparent,
+                                    0.65f to heroBg.copy(alpha = 0.88f),
+                                    1f to heroBg,
                                 ),
                             ),
                         ),
@@ -330,8 +337,8 @@ fun HomeHeroSection(
                                 .clickable(enabled = onItemClick != null) {
                                     onItemClick?.invoke(currentItem)
                                 },
-                            color = MaterialTheme.colorScheme.onBackground,
-                            contentColor = MaterialTheme.colorScheme.background,
+                            color = tokens.colors.brandPrimary,
+                            contentColor = tokens.colors.onAccent,
                             shape = RoundedCornerShape(40.dp),
                         ) {
                             Text(
@@ -353,6 +360,11 @@ fun HomeHeroSection(
                                 val activeFraction = visiblePages
                                     .firstOrNull { it.itemIndex == index }
                                     ?.visibility ?: 0f
+                                val dotColor = lerp(
+                                    tokens.colors.textPrimary.copy(alpha = 0.35f),
+                                    tokens.colors.brandPrimary,
+                                    activeFraction,
+                                )
                                 Box(
                                     modifier = Modifier
                                         .clickable {
@@ -363,10 +375,7 @@ fun HomeHeroSection(
                                             }
                                         }
                                         .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.onBackground)
-                                        .graphicsLayer {
-                                            alpha = 0.35f + (0.57f * activeFraction)
-                                        }
+                                        .background(dotColor)
                                         .width(8.dp + (24.dp * activeFraction))
                                         .height(8.dp),
                                 )

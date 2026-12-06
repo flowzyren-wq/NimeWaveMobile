@@ -22,10 +22,12 @@ import com.nuvio.app.features.library.LibrarySection
 import com.nuvio.app.features.library.LibrarySortOption
 import com.nuvio.app.features.search.SearchScreen
 import com.nuvio.app.features.settings.SettingsScreen
+import com.nuvio.app.features.shorts.ShortsScreen
 import com.nuvio.app.features.watchprogress.ContinueWatchingItem
 import com.nuvio.app.navigation.AppRoute
 import com.nuvio.app.navigation.NuvioNavigator
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 
 @Composable
 internal fun rememberGuardedPopBackStack(
@@ -62,6 +64,7 @@ internal data class AppTabRequests(
     val homeScrollToTopRequests: Flow<Unit>,
     val searchScrollToTopRequests: Flow<Unit>,
     val libraryScrollToTopRequests: Flow<Unit>,
+    val shortsScrollToTopRequests: Flow<Unit> = emptyFlow(),
     val settingsRootActionRequests: Flow<Unit>,
 )
 
@@ -156,6 +159,13 @@ internal fun AppTabHost(
                     onDownloadsClick = actions.onDownloadsClick,
                     onCalendarClick = actions.onCalendarClick,
                     disintegrationRequest = state.libraryDisintegrationRequest,
+                )
+            }
+
+            AppScreenTab.Shorts -> {
+                ShortsScreen(
+                    modifier = Modifier.fillMaxSize(),
+                    scrollToTopRequests = requests.shortsScrollToTopRequests,
                 )
             }
 

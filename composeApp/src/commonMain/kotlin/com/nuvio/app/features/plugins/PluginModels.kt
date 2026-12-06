@@ -214,6 +214,6 @@ internal fun StoredPluginScraper.restorePluginScraper(
 
 internal fun normalizePluginType(value: String): String =
     when (value.lowercase()) {
-        "series", "show", "other" -> "tv"
+        "series", "show", "other", "tokusatsu" -> "tv"
         else -> value.lowercase()
     }

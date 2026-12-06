@@ -43,6 +43,7 @@ import nuvio.composeapp.generated.resources.media_channels
 import nuvio.composeapp.generated.resources.media_movie
 import nuvio.composeapp.generated.resources.media_movies
 import nuvio.composeapp.generated.resources.media_series
+import nuvio.composeapp.generated.resources.media_tokusatsu
 import nuvio.composeapp.generated.resources.media_tv
 import nuvio.composeapp.generated.resources.p2p_error_unknown
 import nuvio.composeapp.generated.resources.settings_stream_badge_enter_url
@@ -58,9 +59,10 @@ import org.jetbrains.compose.resources.getString
 fun localizedMediaTypeLabel(type: String): String {
     val fallback = type.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
     return when (type.trim().lowercase()) {
-        "movie" -> resourceString("Movies") { getString(Res.string.media_movies) }
+        "movie", "film" -> resourceString("Movies") { getString(Res.string.media_movies) }
         "series" -> resourceString("Series") { getString(Res.string.media_series) }
         "anime" -> resourceString("Anime") { getString(Res.string.media_anime) }
+        "tokusatsu" -> resourceString("Tokusatsu") { getString(Res.string.media_tokusatsu) }
         "channel" -> resourceString("Channels") { getString(Res.string.media_channels) }
         "tv" -> resourceString("TV") { getString(Res.string.media_tv) }
         else -> fallback
@@ -186,7 +188,7 @@ fun localizedByteUnit(unit: String): String =
     }
 
 fun localizedPlayerPictureInPicture(): String =
-    resourceString("Nuvio is playing in Picture in Picture mode") { getString(Res.string.player_picture_in_picture) }
+    resourceString("NimeWave is playing in Picture in Picture mode") { getString(Res.string.player_picture_in_picture) }
 
 private fun resourceString(
     fallback: String,

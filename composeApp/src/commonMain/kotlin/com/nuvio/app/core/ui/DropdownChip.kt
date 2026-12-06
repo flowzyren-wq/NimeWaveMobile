@@ -1,6 +1,7 @@
 package com.nuvio.app.core.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -56,8 +57,9 @@ fun NuvioDropdownChip(
 
     Row(
         modifier = modifier
-            .clip(tokens.shapes.compactCard)
-            .background(tokens.colors.surface)
+            .clip(tokens.shapes.chip)
+            .background(if (enabled) tokens.colors.stateInactiveBg else tokens.colors.stateDisabledBg)
+            .border(tokens.borders.hairline, tokens.colors.borderSubtle, tokens.shapes.chip)
             .then(
                 if (enabled) {
                     Modifier.clickable { isSheetVisible = true }
@@ -81,7 +83,7 @@ fun NuvioDropdownChip(
             imageVector = Icons.Rounded.KeyboardArrowDown,
             contentDescription = null,
             modifier = Modifier.size(NuvioTokens.Icon.sm + NuvioTokens.Space.s2),
-            tint = if (enabled) tokens.colors.textMuted else tokens.colors.borderDefault,
+            tint = if (enabled) tokens.colors.iconMuted else tokens.colors.textDisabled,
         )
     }
 

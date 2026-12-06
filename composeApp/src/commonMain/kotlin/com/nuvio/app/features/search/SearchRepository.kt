@@ -91,7 +91,8 @@ object SearchRepository {
         val addonManifestErrorMessage = enabledAddons.firstEnabledManifestError()
         val activeAddons = enabledAddons.filter { it.manifest != null }
         val serverSearches = ServerCatalog.searchTargets()
-        if (activeAddons.isEmpty() && serverSearches.isEmpty()) {
+        val externalProviders = SearchProviderRegistry.providers()
+        if (activeAddons.isEmpty() && serverSearches.isEmpty() && externalProviders.isEmpty()) {
             activeJob?.cancel()
             lastRequestKey = null
             _uiState.value = SearchUiState(
@@ -110,7 +111,7 @@ object SearchRepository {
             addons = activeAddons,
             query = normalizedQuery,
         )
-        if (requests.isEmpty() && serverSearches.isEmpty()) {
+        if (requests.isEmpty() && serverSearches.isEmpty() && externalProviders.isEmpty()) {
             activeJob?.cancel()
             lastRequestKey = null
             _uiState.value = SearchUiState(
@@ -136,16 +137,26 @@ object SearchRepository {
                 append("|server:${ref.connection.id}:${ref.kind.contentType}:")
                 append(ref.connection.selectedLibraries(ref.kind).joinToString(",") { it.id })
             }
+            externalProviders.forEach { provider ->
+                append("|ext:${provider.id}")
+            }
         }
-        val loaders: List<suspend () -> HomeCatalogSection> =
-            requests.map { request -> suspend { request.toSection(forceRefresh = forceRefresh) } } +
+        val loaders: List<suspend () -> List<HomeCatalogSection>> =
+            requests.map { request -> suspend { listOf(request.toSection(forceRefresh = forceRefresh)) } } +
                 serverSearches.map { ref ->
                     suspend {
-                        ServerCatalog.searchSection(ref, normalizedQuery).also { section ->
-                            require(section.items.isNotEmpty()) {
-                                getString(Res.string.search_error_no_results_for_catalog, section.title)
-                            }
-                        }
+                        listOf(
+                            ServerCatalog.searchSection(ref, normalizedQuery).also { section ->
+                                require(section.items.isNotEmpty()) {
+                                    getString(Res.string.search_error_no_results_for_catalog, section.title)
+                                }
+                            },
+                        )
+                    }
+                } +
+                externalProviders.map { provider ->
+                    suspend {
+                        provider.search(normalizedQuery, forceRefresh).filter { it.items.isNotEmpty() }
                     }
                 }
         if (canReuseRequestState(forceRefresh, requestKey, lastRequestKey)) return
@@ -160,11 +171,11 @@ object SearchRepository {
                 launch {
                     runCatching { load() }
                         .fold(
-                            onSuccess = { section ->
+                            onSuccess = { loadedSections ->
                                 resultChannel.trySend(
                                     IndexedSearchResult(
                                         index = index,
-                                        section = section,
+                                        sections = loadedSections,
                                     ),
                                 )
                             },
@@ -634,12 +645,12 @@ object SearchRepository {
 
 private data class IndexedSearchResult(
     val index: Int,
-    val section: HomeCatalogSection? = null,
+    val sections: List<HomeCatalogSection> = emptyList(),
     val error: Throwable? = null,
 )
 
 private fun Array<IndexedSearchResult?>.orderedSections(): List<HomeCatalogSection> =
-    mapNotNull { result -> result?.section }
+    flatMap { result -> result?.sections.orEmpty() }
 
 private fun CatalogPage.withUnreleasedFilter(): CatalogPage {
     if (!HomeCatalogSettingsRepository.snapshot().hideUnreleasedContent) return this
@@ -698,8 +709,9 @@ private fun String.displayLabel(): String =
 
 private fun String.typeSortKey(): String =
     when (lowercase()) {
-        "movie" -> "0_movie"
+        "movie", "film" -> "0_movie"
         "series" -> "1_series"
         "anime" -> "2_anime"
+        "tokusatsu" -> "3_tokusatsu"
         else -> "9_$this"
     }

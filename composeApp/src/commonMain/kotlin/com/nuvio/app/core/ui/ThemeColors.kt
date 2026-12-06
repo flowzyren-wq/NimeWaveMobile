@@ -11,12 +11,34 @@ data class ThemeColorPalette(
     val onSecondaryVariant: Color = Color.White,
     val focusRing: Color,
     val focusBackground: Color,
-    val background: Color = Color(0xFF0D0D0D),
-    val backgroundElevated: Color = Color(0xFF1A1A1A),
-    val backgroundCard: Color = Color(0xFF242424),
+    val background: Color = Color(0xFF0B0D12),
+    val backgroundElevated: Color = Color(0xFF161A24),
+    val backgroundCard: Color = Color(0xFF1E2433),
+    val secondaryHover: Color = secondary,
+    val brandSecondary: Color = Color(0xFFFFB347),
+    val backgroundAlternative: Color = Color(0xFF11141C),
+    val backgroundHighlight: Color = Color(0xFF262D40),
 )
 
 object ThemeColors {
+
+    val NimeWave = ThemeColorPalette(
+        secondary = Color(0xFFFF6B1A),
+        secondaryVariant = Color(0xFFE0560C),
+        secondaryHover = Color(0xFFFF823D),
+        brandSecondary = Color(0xFFFFB347),
+        accentGradient = listOf(Color(0xFFFF6B1A)),
+        nativeAccentHex = "#FF6B1A",
+        onSecondary = Color.White,
+        onSecondaryVariant = Color.White,
+        focusRing = Color(0xFFFF6B1A),
+        focusBackground = Color(0x29FF6B1A),
+        background = Color(0xFF0B0D12),
+        backgroundAlternative = Color(0xFF11141C),
+        backgroundElevated = Color(0xFF161A24),
+        backgroundCard = Color(0xFF1E2433),
+        backgroundHighlight = Color(0xFF262D40),
+    )
 
     val Gold = ThemeColorPalette(
         secondary = Color(0xFFE8A91C),
@@ -177,6 +199,7 @@ object ThemeColors {
         theme: AppTheme,
         customColors: CustomThemeColors = CustomThemeColors.Default,
     ): ThemeColorPalette = when (theme) {
+        AppTheme.NIMEWAVE -> NimeWave
         AppTheme.CUSTOM -> customColors.toColorPalette()
         AppTheme.GOLD -> Gold
         AppTheme.JADE -> Jade

@@ -108,7 +108,7 @@ internal actual fun FloatingNavigationBar(
     ) {
         Box(
             modifier = Modifier
-                .widthIn(max = 400.dp)
+                .widthIn(max = if (items.size > 4) 448.dp else 400.dp)
                 .fillMaxWidth()
                 .height(trackHeight)
                 .onSizeChanged {

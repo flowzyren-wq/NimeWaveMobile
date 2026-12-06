@@ -5,9 +5,9 @@ import UIKit
 import ComposeApp
 
 private let nuvioBackgroundColor = UIColor(
-    red: 0.051,
-    green: 0.051,
-    blue: 0.051,
+    red: 11.0 / 255.0,
+    green: 13.0 / 255.0,
+    blue: 18.0 / 255.0,
     alpha: 1.0
 )
 
@@ -325,6 +325,7 @@ enum NuvioAppTab: String, CaseIterable, Hashable {
     case home = "Home"
     case search = "Search"
     case library = "Library"
+    case shorts = "Shorts"
     case settings = "Settings"
 
     var fallbackTitle: String {
@@ -336,6 +337,7 @@ enum NuvioAppTab: String, CaseIterable, Hashable {
         case "home": return .home
         case "search": return .search
         case "library": return .library
+        case "shorts": return .shorts
         case "settings", "profile": return .settings
         default: return nil
         }
@@ -346,6 +348,7 @@ enum NuvioAppTab: String, CaseIterable, Hashable {
         case .home: return "NuvioTabHome"
         case .search: return "NuvioTabSearch"
         case .library: return "NuvioTabLibrary"
+        case .shorts: return "NuvioTabShorts"
         case .settings: return "NuvioTabProfile"
         }
     }
@@ -355,6 +358,7 @@ enum NuvioAppTab: String, CaseIterable, Hashable {
         case .home: return "house.fill"
         case .search: return "magnifyingglass"
         case .library: return "rectangle.stack.fill"
+        case .shorts: return "play.rectangle.on.rectangle.fill"
         case .settings: return "person.crop.circle.fill"
         }
     }
@@ -459,9 +463,9 @@ final class NativeTabIconStore: ObservableObject {
 
     @Published private(set) var revision = 0
     @Published private(set) var accentColor = UIColor(
-        red: 0.96,
-        green: 0.96,
-        blue: 0.96,
+        red: 1.0,
+        green: 107.0 / 255.0,
+        blue: 26.0 / 255.0,
         alpha: 1
     )
 
@@ -472,9 +476,9 @@ final class NativeTabIconStore: ObservableObject {
 
     init() {
         UITabBar.appearance().unselectedItemTintColor = UIColor(
-            red: 150 / 255,
-            green: 156 / 255,
-            blue: 163 / 255,
+            red: 136 / 255,
+            green: 146 / 255,
+            blue: 166 / 255,
             alpha: 1
         )
         observer = NotificationCenter.default.addObserver(
@@ -513,7 +517,7 @@ final class NativeTabIconStore: ObservableObject {
     private func reload() {
         let defaults = UserDefaults.standard
         accentColor = UIColor(hexString: defaults.string(forKey: Self.accentKey))
-            ?? UIColor(red: 0.96, green: 0.96, blue: 0.96, alpha: 1)
+            ?? UIColor(red: 1.0, green: 107.0 / 255.0, blue: 26.0 / 255.0, alpha: 1)
 
         let nextURL = defaults.string(forKey: Self.profileURLKey)
         guard nextURL != profileAvatarURL else {
@@ -642,6 +646,7 @@ final class AppNavigationCoordinator: ObservableObject {
     let homeCoordinator = TabNavigationCoordinator()
     let searchCoordinator = TabNavigationCoordinator()
     let libraryCoordinator = TabNavigationCoordinator()
+    let shortsCoordinator = TabNavigationCoordinator()
     let settingsCoordinator = TabNavigationCoordinator()
     let appGateController = AppGateController()
     let profileSwitcherController = NativeProfileSwitcherController()
@@ -655,7 +660,7 @@ final class AppNavigationCoordinator: ObservableObject {
     }
 
     private var allCoordinators: [TabNavigationCoordinator] {
-        [homeCoordinator, searchCoordinator, libraryCoordinator, settingsCoordinator]
+        [homeCoordinator, searchCoordinator, libraryCoordinator, shortsCoordinator, settingsCoordinator]
     }
 
     func coordinator(for tab: NuvioAppTab) -> TabNavigationCoordinator {
@@ -663,6 +668,7 @@ final class AppNavigationCoordinator: ObservableObject {
         case .home: return homeCoordinator
         case .search: return searchCoordinator
         case .library: return libraryCoordinator
+        case .shorts: return shortsCoordinator
         case .settings: return settingsCoordinator
         }
     }
@@ -682,6 +688,7 @@ final class AppNavigationCoordinator: ObservableObject {
         home: String,
         search: String,
         library: String,
+        shorts: String,
         profile: String,
         switchProfile: String,
         addProfile: String
@@ -690,6 +697,7 @@ final class AppNavigationCoordinator: ObservableObject {
             .home: home,
             .search: search,
             .library: library,
+            .shorts: shorts,
             .settings: profile,
         ]
         localizedSwitchProfileTitle = switchProfile
@@ -784,11 +792,12 @@ struct NativeNavComposeView: UIViewControllerRepresentable {
             onActivate: { tabName in
                 appCoordinator.activateTab(named: tabName)
             },
-            onTabTitles: { home, search, library, profile, switchProfile, addProfile in
+            onTabTitles: { home, search, library, shorts, profile, switchProfile, addProfile in
                 appCoordinator.updateTabTitles(
                     home: home,
                     search: search,
                     library: library,
+                    shorts: shorts,
                     profile: profile,
                     switchProfile: switchProfile,
                     addProfile: addProfile

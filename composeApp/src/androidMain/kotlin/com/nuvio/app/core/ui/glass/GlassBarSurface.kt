@@ -24,7 +24,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 
-private val GlassSurfaceColor = Color(0xFF1C1C1E)
+private val GlassSurfaceColor = Color(0xFF11141C)
 
 @Composable
 internal fun GlassBarSurface(hazeState: HazeState?, modifier: Modifier = Modifier, glowStrength: Float = 1f) {
@@ -35,7 +35,7 @@ internal fun GlassBarSurface(hazeState: HazeState?, modifier: Modifier = Modifie
             modifier
                 .then(if (hazeState != null) Modifier.barBackdrop(hazeState) else Modifier)
                 .drawWithCache {
-                    val fill = GlassSurfaceColor.copy(alpha = if (hazeState != null) 0.55f else 0.82f)
+                    val fill = GlassSurfaceColor.copy(alpha = if (hazeState != null) 0.84f else 0.94f)
                     val edge = Brush.verticalGradient(
                         listOf(Color.White.copy(alpha = 0.27f), Color.White.copy(alpha = 0.02f)),
                     )

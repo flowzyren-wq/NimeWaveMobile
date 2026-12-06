@@ -132,6 +132,7 @@ fun NuvioNavigationBar(
     val collapsedHorizontalPadding = 58.dp
     val horizontalPadding = expandedHorizontalPadding + (collapsedHorizontalPadding - expandedHorizontalPadding) * (1f - labelFraction)
 
+    val tokens = MaterialTheme.nuvio
     // Outer container — no background, just safe padding
     Box(
         modifier = modifier
@@ -153,7 +154,7 @@ fun NuvioNavigationBar(
                     Modifier
                 },
             )
-            .background(Color(0xFF1C1C1E).copy(alpha = if (hazeState != null) 0.55f else 0.82f))
+            .background(if (hazeState != null) tokens.colors.translucentBar else tokens.colors.translucentBarSolid)
 
         Box(modifier = pillModifier) {
             Row(
@@ -227,12 +228,12 @@ private class NuvioNavigationBarScopeImpl(
         val tokens = MaterialTheme.nuvio
         val palette = MaterialTheme.themePalette
         val iconColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
+            targetValue = if (selected) tokens.colors.iconActive else tokens.colors.iconMuted,
             label = "nav_icon_color",
         )
         // Selected item gets a pill-shaped highlight using accent at low opacity
         val selectedBgColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
+            targetValue = if (selected) tokens.colors.stateActiveBg
             else Color.Transparent,
             label = "nav_bg_color",
         )
@@ -277,11 +278,11 @@ private class NuvioNavigationBarScopeImpl(
         val tokens = MaterialTheme.nuvio
         val palette = MaterialTheme.themePalette
         val iconColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
+            targetValue = if (selected) tokens.colors.iconActive else tokens.colors.iconMuted,
             label = "nav_icon_color",
         )
         val selectedBgColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
+            targetValue = if (selected) tokens.colors.stateActiveBg
             else Color.Transparent,
             label = "nav_bg_color",
         )
@@ -324,12 +325,12 @@ private class NuvioNavigationBarScopeImpl(
     ) {
         val tokens = MaterialTheme.nuvio
         val selectedBgColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
+            targetValue = if (selected) tokens.colors.stateActiveBg
             else Color.Transparent,
             label = "nav_bg_color",
         )
         val iconColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
+            targetValue = if (selected) tokens.colors.iconActive else tokens.colors.iconMuted,
             label = "nav_icon_color",
         )
 
@@ -399,10 +400,14 @@ fun NuvioClassicNavigationBar(
     content: @Composable NuvioNavigationBarScope.() -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    Column(modifier.fillMaxWidth()) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(tokens.colors.backgroundAlternative),
+    ) {
         androidx.compose.material3.HorizontalDivider(
             thickness = NuvioTokens.Space.hairline,
-            color = tokens.colors.borderDefault,
+            color = tokens.colors.borderSubtle,
         )
         Row(
             modifier = Modifier
@@ -432,7 +437,7 @@ private class NuvioClassicNavigationBarScopeImpl(
         val tokens = MaterialTheme.nuvio
         val palette = MaterialTheme.themePalette
         val iconColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
+            targetValue = if (selected) tokens.colors.iconActive else tokens.colors.iconMuted,
             label = "classic_nav_icon_color",
         )
         with(rowScope) {
@@ -470,7 +475,7 @@ private class NuvioClassicNavigationBarScopeImpl(
         val tokens = MaterialTheme.nuvio
         val palette = MaterialTheme.themePalette
         val iconColor by animateColorAsState(
-            targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
+            targetValue = if (selected) tokens.colors.iconActive else tokens.colors.iconMuted,
             label = "classic_nav_icon_color",
         )
         with(rowScope) {
