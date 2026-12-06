@@ -68,27 +68,10 @@ jobs:
       - name: Run Kotlin/Android host unit tests
         run: |
           ./gradlew :composeApp:testAndroidHostTest \
-            -Dorg.gradle.jvmargs="-Xmx3584m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
-            -Dkotlin.daemon.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m" \
+            --no-daemon --max-workers=1 \
+            -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" \
+            -Dkotlin.compiler.execution.strategy=in-process \
             -Pnuvio.android.distribution=full \
-            -Pnuvio.ios.distribution=appstore \
-            -Pkotlin.native.ignoreDisabledTargets=true \
-            -Pandroid.suppressUnsupportedCompileSdk=37.1 \
-            --stacktrace
-
-      - name: Run Android Lint
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_lint }}
-        run: |
-          LINT_DIST="full"
-          LINT_TASK=":androidApp:lintFullDebug"
-          if [ "${{ inputs.flavor }}" = "playstore" ]; then
-            LINT_DIST="playstore"
-            LINT_TASK=":androidApp:lintPlaystoreDebug"
-          fi
-          ./gradlew "${LINT_TASK}" \
-            -Dorg.gradle.jvmargs="-Xmx3584m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
-            -Dkotlin.daemon.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m" \
-            -Pnuvio.android.distribution="${LINT_DIST}" \
             -Pnuvio.ios.distribution=appstore \
             -Pkotlin.native.ignoreDisabledTargets=true \
             -Pandroid.suppressUnsupportedCompileSdk=37.1 \
@@ -108,14 +91,34 @@ jobs:
               TASK=":androidApp:assemblePlaystoreDebug"
             fi
             ./gradlew "${TASK}" \
-              -Dorg.gradle.jvmargs="-Xmx3584m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
-              -Dkotlin.daemon.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m" \
+              --no-daemon --max-workers=1 \
+              -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" \
+              -Dkotlin.compiler.execution.strategy=in-process \
               -Pnuvio.android.distribution="${dist}" \
               -Pnuvio.ios.distribution=appstore \
               -Pkotlin.native.ignoreDisabledTargets=true \
               -Pandroid.suppressUnsupportedCompileSdk=37.1 \
               --stacktrace
           done
+
+      - name: Run Android Lint
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_lint }}
+        run: |
+          LINT_DIST="full"
+          LINT_TASK=":androidApp:lintFullDebug"
+          if [ "${{ inputs.flavor }}" = "playstore" ]; then
+            LINT_DIST="playstore"
+            LINT_TASK=":androidApp:lintPlaystoreDebug"
+          fi
+          ./gradlew "${LINT_TASK}" \
+            --no-daemon --max-workers=1 \
+            -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" \
+            -Dkotlin.compiler.execution.strategy=in-process \
+            -Pnuvio.android.distribution="${LINT_DIST}" \
+            -Pnuvio.ios.distribution=appstore \
+            -Pkotlin.native.ignoreDisabledTargets=true \
+            -Pandroid.suppressUnsupportedCompileSdk=37.1 \
+            --stacktrace
 
       - name: Upload test & lint reports
         if: always()

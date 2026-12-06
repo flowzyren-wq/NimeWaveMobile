@@ -1,6 +1,8 @@
 package com.nuvio.app.features.shorts
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -56,10 +58,12 @@ class ShortsRepositoryTest {
         ShortsRepository.refresh(force = true)
 
         // Allow background coroutine on Dispatchers.Default to publish result.
-        var attempts = 0
-        while (ShortsRepository.uiState.value.isLoading && attempts < 100) {
-            kotlinx.coroutines.delay(10)
-            attempts++
+        withContext(Dispatchers.Default) {
+            var attempts = 0
+            while (ShortsRepository.uiState.value.isLoading && attempts < 200) {
+                kotlinx.coroutines.delay(10)
+                attempts++
+            }
         }
 
         val state = ShortsRepository.uiState.value
@@ -83,10 +87,12 @@ class ShortsRepositoryTest {
 
         ShortsRepository.refresh(force = true)
 
-        var attempts = 0
-        while (ShortsRepository.uiState.value.isLoading && attempts < 100) {
-            kotlinx.coroutines.delay(10)
-            attempts++
+        withContext(Dispatchers.Default) {
+            var attempts = 0
+            while (ShortsRepository.uiState.value.isLoading && attempts < 200) {
+                kotlinx.coroutines.delay(10)
+                attempts++
+            }
         }
 
         val state = ShortsRepository.uiState.value
